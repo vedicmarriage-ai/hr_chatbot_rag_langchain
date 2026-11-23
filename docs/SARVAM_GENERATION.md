@@ -7,7 +7,7 @@ Retrieval stays in this repo. The answer step calls the VedicMarriage AI service
 1. Retrieve locally (Chroma, hybrid BM25 + dense, cross-encoder rerank).
 2. If no chunk text comes back, return `GROUNDING_REFUSAL_MESSAGE` and call no model.
 3. Otherwise `POST {AI_CHAT_BASE_URL}/v1/chat/completions` with the grounded prompt.
-4. On a missing URL, timeout, connection error, or HTTP 503, return **502** unless `LOCAL_LLM_FALLBACK=true` (then local `qwen2.5:1.5b`). Default is **false** so fallback cannot evict the embedding model.
+4. On a missing URL, timeout, connection error, or HTTP 503, return **502** unless `LOCAL_LLM_FALLBACK=true` (then local `qwen2.5:1.5b`). Default is **false** so fallback cannot evict the embedding model. Context/retrieve cuts and what to restore: [`RAG_LATENCY_TRADEOFFS.md`](RAG_LATENCY_TRADEOFFS.md).
 
 A weak retrieval result is not a Sarvam outage. If chunks come back, Sarvam still answers and can refuse from the prompt.
 

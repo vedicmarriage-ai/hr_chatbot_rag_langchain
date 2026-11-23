@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Version is defined in `app/core/version.py` and exposed via the API root and `/health` endpoints.
 
+## [1.2.5] - 2026-11-19
+
+### Changed
+
+- FAQ registration Q1 now includes `https://www.vedicmarriage.com/signup` so
+  “how to register?” can cite the live sign-up page. Qwen3 index rebuilt.
+
+### Docs
+
+- [`docs/RAG_LATENCY_TRADEOFFS.md`](docs/RAG_LATENCY_TRADEOFFS.md) — what we
+  cut for speed and how to restore it with qrels.
+
 ## [1.2.4] - 2026-11-19
 
 ### Changed

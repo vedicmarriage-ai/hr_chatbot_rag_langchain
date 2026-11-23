@@ -1,6 +1,8 @@
 # HR chatbot — latency proposal
 
-**Status:** Phase 1 implemented in **1.2.3** (embed options, keep_alive, slim prompt, no local fallback by default, threadpool, retrieve/generate timings, warmup). Live FAQ after deploy: **~2.3 s** wall (`retrieve_ms` ~700, `generate_ms` ~1.6). Policy asks can still **502** when Sarvam spends the 2048-token budget on hidden reasoning and returns empty `content`. Phase 2: durable silo image with a working `max_tokens` on long RAG prompts.  
+**Status:** Phase 1 implemented in **1.2.3** (embed options, keep_alive, slim prompt, no local fallback by default, threadpool, retrieve/generate timings, warmup). Live FAQ after deploy: **~2.3 s** wall (`retrieve_ms` ~700, `generate_ms` ~1.6). Policy asks can still **502** when Sarvam spends the 2048-token budget on hidden reasoning and returns empty `content`. Phase 2: durable silo image with a working `max_tokens` on long RAG prompts.
+
+**Restore / improve later:** [`RAG_LATENCY_TRADEOFFS.md`](RAG_LATENCY_TRADEOFFS.md) (what we cut, knobs, qrels guardrails).  
 **Date:** 2026-11-19  
 **Host:** 4 vCPU KVM (AMD EPYC 9354P slice), Ollama 0.40.16 CPU-only, Qwen3-embedding 0.6B Q8 resident ~1.72 GB, MiniLM rerank CPU, Sarvam 105B via `:8091`.
 

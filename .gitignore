@@ -23,6 +23,7 @@ __pycache__/
 
 # Virtual Environment
 venv/
+.venv/
 ENV/
 env/
 
