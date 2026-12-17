@@ -12,6 +12,10 @@ curl -sS https://staging.vedicmarriage.com/hr-chat/health
 # {"status":"healthy","version":"..."}
 ```
 
-3. Optional systemd unit: [`deploy/hr-chatbot.service`](../deploy/hr-chatbot.service).
+3. The systemd units in [`deploy/`](../deploy), installed in `/etc/systemd/system/`:
+   - `hr-chatbot.service` runs the bot. It starts at boot and restarts after a crash.
+   - `hr-chatbot-reload.path` restarts it after every commit or pull in this checkout, unless the code has a syntax error (`journalctl -u hr-chatbot-reload`).
+
+To release: `git pull` in `/home/dev/hr_chatbot_rag_langchain`. Nothing pulls from GitHub on its own. Uncommitted edits, `.env` changes and new packages are not picked up: install packages first, then `systemctl restart hr-chatbot`.
 
 Do not open port 8010 on the firewall. CORS is a fallback only; the product path is same-origin nginx.

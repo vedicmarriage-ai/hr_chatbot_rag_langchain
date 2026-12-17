@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the HR chatbot code and restart it
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/dev/hr_chatbot_rag_langchain
+# Let a pull finish writing its files.
+ExecStartPre=/bin/sleep 5
+# Broken syntax stops here, and the running bot is left alone.
+ExecStartPre=/home/dev/hr_chatbot_rag_langchain/.venv/bin/python -m compileall -q main.py app
+ExecStart=/bin/systemctl restart hr-chatbot.service
