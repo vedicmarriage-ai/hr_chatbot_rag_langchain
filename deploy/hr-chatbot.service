@@ -1,14 +1,30 @@
 [Unit]
 Description=HR RAG chatbot (FastAPI on 127.0.0.1:8010)
-After=network.target
+After=network-online.target docker.service ollama.service
+Wants=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=/home/dev/hr_chatbot_rag_langchain
-EnvironmentFile=-/home/dev/hr_chatbot_rag_langchain/.env
+EnvironmentFile=/home/dev/hr_chatbot_rag_langchain/.env
+# Answers public questions, so it runs as its own throwaway user and can't read the API's files.
+DynamicUser=yes
+StateDirectory=hr-chatbot
+ProtectHome=read-only
+InaccessiblePaths=-/opt/vedicmarriage
+PrivateTmp=yes
+NoNewPrivileges=yes
+# Chroma needs a writable index: take a fresh copy of the repo's index on every start.
+ExecStartPre=/bin/rm -rf /var/lib/hr-chatbot/chroma_db
+ExecStartPre=/bin/cp -r /home/dev/hr_chatbot_rag_langchain/data/chroma_db /var/lib/hr-chatbot/chroma_db
+Environment=CHROMA_PERSIST_DIRECTORY=/var/lib/hr-chatbot/chroma_db
+# Reranker model cache, seeded once from a local Hugging Face cache.
+Environment=HOME=/var/lib/hr-chatbot HF_HOME=/var/lib/hr-chatbot/huggingface HF_HUB_OFFLINE=1
+Environment=ANONYMIZED_TELEMETRY=False PYTHONDONTWRITEBYTECODE=1
 ExecStart=/home/dev/hr_chatbot_rag_langchain/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8010
 Restart=on-failure
 RestartSec=5
+MemoryMax=2500M
 
 [Install]
 WantedBy=multi-user.target
