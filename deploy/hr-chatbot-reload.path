@@ -1,0 +1,9 @@
+[Unit]
+Description=Restart the HR chatbot when its checkout changes
+
+[Path]
+# Git appends to this file on every commit, pull, merge, reset and checkout.
+PathChanged=/home/dev/hr_chatbot_rag_langchain/.git/logs/HEAD
+
+[Install]
+WantedBy=multi-user.target
